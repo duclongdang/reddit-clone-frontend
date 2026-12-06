@@ -22,15 +22,20 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: "npm"
 
       - name: Install dependencies
         run: npm ci
 
-      # Bật khi đã cài ESLint/Prettier và Vitest:
-      # - name: Lint
-      #   run: npm run lint
+      - name: Lint
+        run: npm run lint
+
+      # Bật khi đã chạy `npm run format` cho toàn bộ project:
+      # - name: Check format
+      #   run: npm run format:check
+
+      # Bật khi đã cài Vitest:
       # - name: Test
       #   run: npm run test -- --run
 
