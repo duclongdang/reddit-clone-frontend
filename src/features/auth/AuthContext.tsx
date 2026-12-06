@@ -13,17 +13,14 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  // Chỉ cần chờ /api/users/me khi đã có token; không có token thì xong ngay từ đầu
+  const [isLoading, setIsLoading] = useState(() => localStorage.getItem("accessToken") !== null);
 
   // Lúc load lại trang: nếu đã có token trong localStorage, gọi /api/users/me để
   // xác nhận token còn hợp lệ và lấy lại thông tin user — quan trọng để test OAuth
   // vì sau khi Google redirect về, trang sẽ reload và mất state React trong bộ nhớ.
   useEffect(() => {
-    const token = localStorage.getItem("accessToken");
-    if (!token) {
-      setIsLoading(false);
-      return;
-    }
+    if (!localStorage.getItem("accessToken")) return;
     fetchCurrentUser()
       .then(setUser)
       .catch(() => {
@@ -52,6 +49,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 }
 
+// TODO(feature/auth-core): tách useAuth ra file riêng rồi bỏ dòng disable này
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useAuth phải dùng bên trong AuthProvider");

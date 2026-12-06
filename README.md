@@ -6,19 +6,19 @@ Frontend cho dự án Reddit clone: feed bài viết, community, vote, comment l
 
 ## Tech stack
 
-| Mục đích | Thư viện |
-|---|---|
-| Nền tảng | React 18, TypeScript, Vite |
-| Routing | react-router-dom |
-| Dữ liệu từ server (cache, phân trang, optimistic update) | @tanstack/react-query |
-| Gọi HTTP | axios |
-| State phía client (modal, theme, sidebar) | zustand _(dự kiến)_ |
-| Styling | Tailwind CSS, clsx, tailwind-merge _(dự kiến)_ |
-| Component UI | shadcn/ui (Radix UI), lucide-react _(dự kiến)_ |
-| Form và validate | react-hook-form, zod _(dự kiến)_ |
-| Render Markdown | react-markdown, remark-gfm, rehype-sanitize _(dự kiến)_ |
-| Tiện ích | dayjs, sonner, react-intersection-observer _(dự kiến)_ |
-| Chất lượng code | ESLint, Prettier, Vitest, Testing Library, MSW _(dự kiến)_ |
+| Mục đích                                                 | Thư viện                                                   |
+| -------------------------------------------------------- | ---------------------------------------------------------- |
+| Nền tảng                                                 | React 18, TypeScript, Vite                                 |
+| Routing                                                  | react-router-dom                                           |
+| Dữ liệu từ server (cache, phân trang, optimistic update) | @tanstack/react-query                                      |
+| Gọi HTTP                                                 | axios                                                      |
+| State phía client (modal, theme, sidebar)                | zustand _(dự kiến)_                                        |
+| Styling                                                  | Tailwind CSS, clsx, tailwind-merge _(dự kiến)_             |
+| Component UI                                             | shadcn/ui (Radix UI), lucide-react _(dự kiến)_             |
+| Form và validate                                         | react-hook-form, zod _(dự kiến)_                           |
+| Render Markdown                                          | react-markdown, remark-gfm, rehype-sanitize _(dự kiến)_    |
+| Tiện ích                                                 | dayjs, sonner, react-intersection-observer _(dự kiến)_     |
+| Chất lượng code                                          | ESLint, Prettier, Vitest, Testing Library, MSW _(dự kiến)_ |
 
 ## Cài đặt và chạy
 
@@ -36,20 +36,20 @@ Mở `http://localhost:5173`.
 
 Khai báo trong `.env.local` (file này không commit lên Git). Vite chỉ đọc env lúc khởi động, nên sửa xong phải chạy lại `npm run dev`.
 
-| Biến | Ý nghĩa | Mặc định |
-|---|---|---|
-| `VITE_API_BASE_URL` | Base URL của backend | `http://localhost:8080` |
+| Biến                    | Ý nghĩa                                           | Mặc định                                            |
+| ----------------------- | ------------------------------------------------- | --------------------------------------------------- |
+| `VITE_API_BASE_URL`     | Base URL của backend                              | `http://localhost:8080`                             |
 | `VITE_GOOGLE_LOGIN_URL` | Endpoint bắt đầu luồng OAuth2 của Spring Security | `http://localhost:8080/oauth2/authorization/google` |
 
 ### Scripts
 
-| Lệnh | Tác dụng |
-|---|---|
-| `npm run dev` | Chạy dev server |
-| `npm run build` | Kiểm tra type và build production vào `dist/` |
-| `npm run preview` | Chạy thử bản build |
-| `npm run lint` | Kiểm tra code bằng ESLint _(dự kiến)_ |
-| `npm run test` | Chạy test bằng Vitest _(dự kiến)_ |
+| Lệnh              | Tác dụng                                      |
+| ----------------- | --------------------------------------------- |
+| `npm run dev`     | Chạy dev server                               |
+| `npm run build`   | Kiểm tra type và build production vào `dist/` |
+| `npm run preview` | Chạy thử bản build                            |
+| `npm run lint`    | Kiểm tra code bằng ESLint _(dự kiến)_         |
+| `npm run test`    | Chạy test bằng Vitest _(dự kiến)_             |
 
 ## Cấu trúc thư mục
 
@@ -93,17 +93,20 @@ Không phải feature nào cũng cần đủ các file trên. File nào cần th
 ## Quy ước
 
 **Đặt code ở đâu**
+
 - Code chỉ một feature dùng thì để trong feature đó.
 - Khi có từ 2 feature trở lên cần dùng thì mới chuyển ra `components/ui`, `lib/` hoặc `types/`.
 - Feature không import trực tiếp từ bên trong feature khác. Nếu cần dùng chung thì đưa phần đó ra thư mục dùng chung.
 - `pages/` chỉ ghép component lại, không gọi API trực tiếp và không chứa logic nặng.
 
 **Dữ liệu**
+
 - Mọi dữ liệu từ server đi qua React Query, không lưu bản sao vào `useState` hay zustand.
 - zustand chỉ dùng cho state của giao diện (modal, theme, sidebar).
 - Mọi request đi qua api client chung, để tự gắn token và xử lý lỗi ở một chỗ.
 
 **Đặt tên**
+
 - Component: `PascalCase.tsx` (ví dụ `PostCard.tsx`).
 - Hook: bắt đầu bằng `use` (ví dụ `usePosts`).
 - File khác: `camelCase.ts`.
