@@ -23,7 +23,8 @@ export function OAuthCallbackPage() {
   if (errorParam) {
     paramError = `Backend trả lỗi: ${errorParam}`;
   } else if (!accessToken || !refreshToken) {
-    paramError = "Không nhận được token từ backend. Kiểm tra lại success handler ở Spring Security.";
+    paramError =
+      "Không nhận được token từ backend. Kiểm tra lại success handler ở Spring Security.";
   }
   const error = paramError ?? fetchError;
 
@@ -38,12 +39,21 @@ export function OAuthCallbackPage() {
       })
       .catch((err) => {
         console.error(err);
-        setFetchError("Token nhận được nhưng gọi /api/users/me thất bại — xem console để biết chi tiết.");
+        setFetchError(
+          "Token nhận được nhưng gọi /api/users/me thất bại — xem console để biết chi tiết.",
+        );
       });
   }, [accessToken, refreshToken, errorParam, setSession, navigate]);
 
   return (
-    <div style={{ maxWidth: 480, margin: "80px auto", textAlign: "center", fontFamily: "Inter, sans-serif" }}>
+    <div
+      style={{
+        maxWidth: 480,
+        margin: "80px auto",
+        textAlign: "center",
+        fontFamily: "Inter, sans-serif",
+      }}
+    >
       {error ? (
         <>
           <p style={{ color: "#C0392B", fontWeight: 500 }}>Đăng nhập Google thất bại</p>

@@ -23,7 +23,9 @@ export function LoginPage() {
       setSession(result.accessToken, result.refreshToken, result.user);
       navigate("/");
     } catch (err) {
-      const message = isAxiosError<ApiErrorBody>(err) ? err.response?.data?.error?.message : undefined;
+      const message = isAxiosError<ApiErrorBody>(err)
+        ? err.response?.data?.error?.message
+        : undefined;
       setErrorMsg(message ?? "Đăng nhập thất bại, kiểm tra console.");
     } finally {
       setIsSubmitting(false);
@@ -42,8 +44,7 @@ export function LoginPage() {
     >
       <h1 style={{ fontSize: 20, fontWeight: 600, marginBottom: 4 }}>Đăng nhập</h1>
       <p style={{ fontSize: 13, color: "#6B6960", marginBottom: 24 }}>
-        Project test cho luồng OAuth2 — form email/password gọi thẳng{" "}
-        <code>/api/auth/login</code>.
+        Project test cho luồng OAuth2 — form email/password gọi thẳng <code>/api/auth/login</code>.
       </p>
 
       <GoogleLoginButton />

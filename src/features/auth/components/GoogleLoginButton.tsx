@@ -3,7 +3,8 @@
 // (/oauth2/authorization/google), Spring lo toàn bộ phần trao đổi với Google.
 // Sau khi xong, Spring Security redirect ngược lại frontend kèm token (xem OAuthCallbackPage).
 export function GoogleLoginButton() {
-  const googleLoginUrl = import.meta.env.VITE_GOOGLE_LOGIN_URL || "http://localhost:8080/oauth2/authorization/google";
+  const googleLoginUrl =
+    import.meta.env.VITE_GOOGLE_LOGIN_URL || "http://localhost:8080/oauth2/authorization/google";
 
   function handleClick() {
     if (!googleLoginUrl) {
