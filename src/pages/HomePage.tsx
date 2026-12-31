@@ -1,4 +1,4 @@
-import { useAuth } from "../features/auth/AuthContext";
+import { useAuth } from "../features/auth/useAuth";
 
 // Trang này chỉ để confirm trực quan: sau khi login (password hoặc Google), user
 // hiện tại có đúng thông tin trả về từ /api/users/me không.

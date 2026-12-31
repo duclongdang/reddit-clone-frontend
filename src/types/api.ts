@@ -4,16 +4,19 @@ export interface User {
   email: string;
   displayName?: string;
   avatarUrl?: string;
-  providers?: string[]; // ví dụ ["LOCAL", "GOOGLE"] — hữu ích khi test xem user đã link provider nào
+  providers?: string[];
 }
 
-export interface ApiErrorBody {
-  error: {
-    code: string;
-    message: string;
-    status: number;
-    timestamp: string;
-    path: string;
-    fieldErrors?: { field: string; message: string }[];
-  };
+export interface ApiError {
+  code: string;
+  message: string;
+  fieldErrors?: Record<string, string>;
 }
+
+export interface ApiResponse<T> {
+  success: boolean;
+  data?: T;
+  error?: ApiError | null;
+}
+
+export type ApiErrorResponse = ApiResponse<null> & { error: ApiError };
