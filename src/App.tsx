@@ -5,6 +5,7 @@ import { AuthProvider } from "./features/auth/AuthContext";
 import { LoginPage } from "./pages/LoginPage";
 import { HomePage } from "./pages/HomePage";
 import { OAuthCallbackPage } from "./pages/OAuthCallbackPage";
+import { Toaster } from "@/components/ui/sonner";
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/oauth/callback" element={<OAuthCallbackPage />} />
           </Routes>
+          <Toaster position="top-center" richColors />
         </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>

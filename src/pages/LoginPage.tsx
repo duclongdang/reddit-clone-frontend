@@ -2,10 +2,9 @@ import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { isAxiosError } from "axios";
 import { login } from "../api/authApi";
-import type { ApiErrorBody } from "../types/api";
-import { useAuth } from "../features/auth/AuthContext";
+import type { ApiErrorResponse } from "../types/api";
+import { useAuth } from "../features/auth/useAuth";
 import { GoogleLoginButton } from "../features/auth/components/GoogleLoginButton";
-
 export function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,7 +22,7 @@ export function LoginPage() {
       setSession(result.accessToken, result.refreshToken, result.user);
       navigate("/");
     } catch (err) {
-      const message = isAxiosError<ApiErrorBody>(err)
+      const message = isAxiosError<ApiErrorResponse>(err)
         ? err.response?.data?.error?.message
         : undefined;
       setErrorMsg(message ?? "Đăng nhập thất bại, kiểm tra console.");

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { fetchCurrentUser } from "../api/authApi";
-import { useAuth } from "../features/auth/AuthContext";
+import { useAuth } from "../features/auth/useAuth";
 
 // Backend (Spring Security success handler) cần redirect về đúng route này, ví dụ:
 // http://localhost:5173/oauth/callback?accessToken=xxx&refreshToken=yyy

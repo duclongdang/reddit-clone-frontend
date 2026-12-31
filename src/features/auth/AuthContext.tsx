@@ -1,15 +1,7 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode, useCallback, useMemo } from "react";
 import { fetchCurrentUser } from "../../api/authApi";
 import type { User } from "../../types/api";
-
-interface AuthContextValue {
-  user: User | null;
-  isLoading: boolean;
-  setSession: (accessToken: string, refreshToken: string, user: User) => void;
-  logout: () => void;
-}
-
-const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+import { AuthContext } from "./auth-context";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -30,29 +22,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setIsLoading(false));
   }, []);
 
-  function setSession(accessToken: string, refreshToken: string, user: User) {
+  const setSession = useCallback((accessToken: string, refreshToken: string, user: User) => {
     localStorage.setItem("accessToken", accessToken);
     localStorage.setItem("refreshToken", refreshToken);
     setUser(user);
-  }
+  }, []);
 
-  function logout() {
+  const logout = useCallback(() => {
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
     setUser(null);
-  }
+  }, []);
 
-  return (
-    <AuthContext.Provider value={{ user, isLoading, setSession, logout }}>
-      {children}
-    </AuthContext.Provider>
+  const value = useMemo(
+    () => ({ user, isLoading, setSession, logout }),
+    [user, isLoading, setSession, logout],
   );
-}
 
-// TODO(feature/auth-core): tách useAuth ra file riêng rồi bỏ dòng disable này
-// eslint-disable-next-line react-refresh/only-export-components
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth phải dùng bên trong AuthProvider");
-  return ctx;
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
